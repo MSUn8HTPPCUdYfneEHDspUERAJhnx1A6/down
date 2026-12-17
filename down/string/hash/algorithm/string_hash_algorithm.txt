@@ -1,0 +1,26 @@
+#### hash
+$f(x)=\sum_{i=1}^{len_s}s_i\times base^i(\mod m)$  
+性质：两字符串所对的hash值不同，则两字符串不同  
+性质：两字符串所对的hash值相同，则两字符串**大概率**相同  
+$base$ 常用 $13,23,31,133,233,2333$  
+$m$ 常用 $114514,998244353,1000000007,1000000009,1000000087,2147483647,2^{64}-1$
+```cpp
+long long get_hash(string s,int len,int base,int mod){
+    long long ans=0;
+    for(int i=1;i<=len;i++)ans*=base,ans+=s[i],ans%=mod;
+    return ans;
+}
+vector<long long> get_hash2(string s,int len,int base,int mod){
+    vector<long long>ans;
+    ans.push_back(0);
+    for(int i=1;i<=len;i++)ans.push_back((ans[i-1]*base+s[i])%mod);
+    return ans;
+}
+```
+获取子串hash值：
+```cpp
+long long q(int l,int r,int k, long long h[500005], long long p[500005],const int mod)
+{
+    return (h[r]%mod-(h[l-1]%mod*p[r-l+1])%mod+mod)%mod;
+}
+```
